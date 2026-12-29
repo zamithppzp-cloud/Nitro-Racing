@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nitro Racing: carrera de Fórmula</title>
+<meta name="description" content="Juego de carreras de Fórmula en 3D con pits, nitro y garaje.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,500;1,800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false">
+<canvas id="c" aria-label="Pista de carreras"></canvas>
+<div id="hud"><span id="pos"></span><span id="lap"></span><span id="time"></span><span id="kmh"></span></div>
+<button id="camBtn" style="position:absolute;top:50px;right:12px;font-size:18px;padding:6px 14px;background:#0007;color:#fff"></button>
+<button id="sndBtn" style="position:absolute;top:90px;right:12px;font-size:18px;padding:6px 14px;background:#0007;color:#fff">Sonido: sí</button>
+<div id="car" style="position:absolute;left:12px;top:50px;width:120px;text-align:center;pointer-events:none;text-shadow:0 1px 2px #000">
+<svg viewBox="0 0 80 130" width="72" height="117" role="img" aria-label="Daños del auto" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width="1.5">
+<path id="dF" d="M8 6H72V18H47L50 40H30L33 18H8Z"/>
+<path id="dL" d="M30 44H40V96H24L18 80V60Z M6 24H20V46H6Z M4 92H20V118H4Z"/>
+<path id="dR" d="M40 44H50L62 60V80L56 96H40Z M60 24H74V46H60Z M60 92H76V118H60Z"/>
+<path id="dB" d="M28 100H52V112H70V124H10V112H28Z"/>
+</svg>
+<div id="dmsg" style="font-size:16px"></div>
+</div>
+<div id="pad"><button data-k="l" aria-label="Izquierda">◀</button><button data-k="b">Frenar</button><button data-k="u" style="background:#ffc247cc;color:#1b2236">Acelerar</button><button id="npad" data-k="n" style="background:#4aaec2cc;color:#1b2236">Nitro</button><button data-k="r" aria-label="Derecha">▶</button></div>
+<div id="intro" style="position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:8vh 7vw;background:linear-gradient(transparent 35%,#1b2236f2)">
+<h1 style="font-size:clamp(64px,15vw,150px);text-shadow:0 4px 0 #000">Nitro Racing</h1>
+<p style="margin:8px 0 22px">Carrera nocturna bajo la llovizna. 3 vueltas, 10 autos.</p>
+<input id="name" maxlength="14" placeholder="Tu nombre de piloto" aria-label="Tu nombre de piloto" autocomplete="off" style="font:italic 800 24px 'Saira Condensed',sans-serif;padding:8px 14px;margin-bottom:12px;border:2px solid #dfe5f0;border-radius:6px;background:#1b2236;color:#fff;user-select:text;-webkit-user-select:text;touch-action:auto">
+<button id="play" style="background:#ffc247;color:#1b2236;font-size:32px;padding:12px 56px">Jugar</button>
+<button data-garage style="margin-top:12px;background:#dfe5f0;color:#1b2236;padding:8px 40px">Garaje</button>
+<p id="wallet0" style="margin:12px 0 0;color:#ffc247"></p>
+<p id="record" style="font-size:18px;opacity:.8"></p>
+</div>
+<div id="garage" style="position:absolute;inset:0;z-index:3;display:none;flex-direction:column;justify-content:flex-end;align-items:center;padding:16px;text-align:center;background:linear-gradient(transparent 60%,#1b2236f2)">
+<p id="wallet" style="margin:0 0 6px;color:#ffc247"></p>
+<p id="stats" style="margin:0 0 10px"></p>
+<div id="teams" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px"></div>
+<button id="buy" style="display:none;background:#dfe5f0;color:#1b2236;padding:8px 28px;margin-bottom:10px"></button>
+<button id="nbuy" style="background:#4aaec2;color:#1b2236;padding:8px 28px;margin-bottom:10px"></button>
+<button id="back" style="background:#ffc247;color:#1b2236;padding:8px 40px">Listo</button>
+</div>
+<div id="menu">
+<h1 id="title">Nitro Racing</h1>
+<p id="msg">3 vueltas, 9 rivales y partes último. Acelera con ↑, gira con ← → y frena con ↓. Si pisas el pasto, pierdes velocidad. Los choques dañan el auto: para repararlo, entra al carril de pits, a la derecha en la meta.</p>
+<button id="go">Largar</button>
+<button data-garage style="margin-top:10px;background:#dfe5f0;color:#1b2236;padding:6px 24px">Garaje</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>

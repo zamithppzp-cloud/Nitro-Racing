@@ -1,0 +1,45 @@
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:#1b2236;overflow:hidden}
+body{font-family:'Saira Condensed',system-ui,sans-serif;color:#fff;position:relative;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{width:100%;height:100%;display:block}
+#hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font:italic 800 26px 'Saira Condensed',sans-serif;text-shadow:0 2px 0 #000}
+#menu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1b2236d9;text-align:center;padding:20px}
+h1{font:italic 800 clamp(44px,11vw,88px)/.95 'Saira Condensed',sans-serif;margin:0}
+p{font-size:20px;max-width:30em}
+button{font:italic 800 24px 'Saira Condensed',sans-serif;border:0;border-radius:6px;cursor:pointer;touch-action:none}
+#go{background:#ffc247;color:#1b2236;padding:10px 40px}
+#pad{position:absolute;bottom:14px;left:10px;right:10px;display:flex;gap:10px}
+#pad button{flex:1;padding:16px 0;background:#0007;color:#fff}
+button:focus-visible{outline:3px solid #fff}
+button{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+/* versión para teléfono */
+@media (pointer:coarse),(max-width:700px){
+  #hud{font-size:17px!important;left:8px!important;right:8px!important}
+  #car{top:40px!important;left:6px!important;transform:scale(.65);transform-origin:top left}
+  #camBtn,#sndBtn{font-size:14px!important;right:8px!important}
+  #camBtn{top:40px!important}#sndBtn{top:76px!important}
+  #pad{display:grid;grid-template-columns:repeat(4,1fr);grid-template-areas:". . n n" "l r b u";gap:8px;left:8px;right:8px;bottom:10px}
+  #pad button{height:66px;padding:0;font-size:20px}
+  [data-k=l]{grid-area:l}[data-k=r]{grid-area:r}[data-k=b]{grid-area:b}[data-k=u]{grid-area:u}[data-k=n]{grid-area:n}
+  #menu p{font-size:17px}
+  #garage #teams button{font-size:15px!important}
+  #garage #stats{font-size:16px}
+}
+/* teléfono acostado */
+@media (max-height:500px){
+  #car{transform:scale(.55)!important}
+  #pad{grid-template-columns:repeat(2,72px) 1fr repeat(2,90px)!important;grid-template-areas:". . . n n" "l r . b u"!important}
+  #pad button{height:56px!important}
+  #menu,#intro,#garage{overflow-y:auto;justify-content:safe center!important;padding:10px 20px!important}
+  #menu h1,#intro h1{font-size:40px!important}
+  #menu p,#intro p{font-size:15px;margin:6px 0!important}
+  #intro input,#intro button,#garage button{font-size:16px!important;padding:5px 20px!important;margin-top:4px!important;margin-bottom:4px!important;flex-shrink:0}
+}
+/* pedales de freno y acelerador */
+#pad{align-items:flex-end}
+#pad button{align-self:end}
+#pad button[data-k=b],#pad button[data-k=u]{display:flex;align-items:flex-end;justify-content:center;padding:0 0 6px!important;color:#14161c;border:4px solid #5d6370;border-radius:12px 12px 22px 22px;background:repeating-linear-gradient(#0000 0 9px,#2a2e38 9px 15px),linear-gradient(90deg,#8b929f,#e8ecf3 45%,#8b929f)!important;box-shadow:0 7px 0 #262a33;transform-origin:bottom;transition:transform .07s;text-shadow:0 1px 0 #fff}
+#pad button[data-k=b]{height:84px!important}
+#pad button[data-k=u]{height:132px!important;border-radius:22px 22px 12px 12px}
+#pad button[data-k=b]:active,#pad button[data-k=u]:active{transform:perspective(300px) rotateX(24deg);box-shadow:0 2px 0 #262a33;filter:brightness(.8)}
+@media (max-height:500px){#pad button[data-k=b]{height:74px!important}#pad button[data-k=u]{height:108px!important}}

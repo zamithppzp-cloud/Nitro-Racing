@@ -1,0 +1,4 @@
+NITRO RACING
+
+Probar: descomprime y abre index.html en tu navegador (necesita internet para cargar los gráficos y la letra).
+Publicar: sube index.html, style.css y juego.js juntos, en la misma carpeta, a tu servidor o servicio de páginas web.
